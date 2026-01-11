@@ -1,5 +1,6 @@
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
+#include <sensor_msgs/msg/camera_info.hpp>
 
 #include <NvInfer.h>
 #include <cuda_runtime.h>
@@ -54,25 +55,27 @@ public:
     MidasV4L2Node() : Node("midas_v4l2_node")
     {
         RCLCPP_INFO(get_logger(),
-            "V4L2 → CUDA → TensorRT → ROS2 (image_raw + depth_raw)");
+            "V4L2 → CUDA → TensorRT → ROS2 (image_raw + depth_raw + camera_info)");
 
         init_camera();
         init_trt();
+        init_camera_info();
 
         rgb_pub_ = create_publisher<sensor_msgs::msg::Image>(
-            "/camera/image_raw",
-            rclcpp::SensorDataQoS()
-        );
+            "/camera/left/image_raw",
+            rclcpp::SensorDataQoS());
 
         depth_pub_ = create_publisher<sensor_msgs::msg::Image>(
-            "/camera/depth_raw",
-            rclcpp::SensorDataQoS()
-        );
+            "/camera/left/depth_raw",
+            rclcpp::SensorDataQoS());
+
+        caminfo_pub_ = create_publisher<sensor_msgs::msg::CameraInfo>(
+            "/camera/left/camera_info",
+            rclcpp::SensorDataQoS());
 
         timer_ = create_wall_timer(
             std::chrono::milliseconds(1),
-            std::bind(&MidasV4L2Node::loop, this)
-        );
+            std::bind(&MidasV4L2Node::loop, this));
     }
 
     ~MidasV4L2Node()
@@ -101,7 +104,10 @@ private:
     /* ================= ROS ================= */
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr rgb_pub_;
     rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub_;
+    rclcpp::Publisher<sensor_msgs::msg::CameraInfo>::SharedPtr caminfo_pub_;
     rclcpp::TimerBase::SharedPtr timer_;
+
+    sensor_msgs::msg::CameraInfo cam_info_;
 
     /* ================= FPS ================= */
     int frames_{0};
@@ -136,17 +142,41 @@ private:
         ioctl(cam_fd_, VIDIOC_QUERYBUF, &buf);
 
         cam_buf_len_ = buf.length;
-        cam_buf_ = mmap(
-            nullptr, buf.length,
-            PROT_READ | PROT_WRITE,
-            MAP_SHARED, cam_fd_,
-            buf.m.offset
-        );
+        cam_buf_ = mmap(nullptr, buf.length,
+                        PROT_READ | PROT_WRITE,
+                        MAP_SHARED, cam_fd_,
+                        buf.m.offset);
 
         ioctl(cam_fd_, VIDIOC_QBUF, &buf);
-
         int type = req.type;
         ioctl(cam_fd_, VIDIOC_STREAMON, &type);
+    }
+
+    /* ================= CAMERA INFO ================= */
+    void init_camera_info()
+    {
+        cam_info_.width  = CAM_W;
+        cam_info_.height = CAM_H;
+        cam_info_.distortion_model = "plumb_bob";
+
+        // Placeholder intrinsics (replace with calibration!)
+        double fx = CAM_W;
+        double fy = CAM_W;
+        double cx = CAM_W / 2.0;
+        double cy = CAM_H / 2.0;
+
+        cam_info_.k = {fx, 0, cx,
+                       0, fy, cy,
+                       0, 0, 1};
+
+        cam_info_.p = {fx, 0, cx, 0,
+                       0, fy, cy, 0,
+                       0, 0, 1, 0};
+
+        cam_info_.d = {0, 0, 0, 0, 0};
+        cam_info_.r = {1, 0, 0,
+                       0, 1, 0,
+                       0, 0, 1};
     }
 
     /* ================= TRT INIT ================= */
@@ -187,60 +217,56 @@ private:
         v4l2_buffer buf{};
         buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
         buf.memory = V4L2_MEMORY_MMAP;
-
         ioctl(cam_fd_, VIDIOC_DQBUF, &buf);
 
-        auto stamp = now();
+        rclcpp::Time stamp = now();
 
-        /* ---------- Publish image_raw ---------- */
+        /* ---------- image_raw ---------- */
         sensor_msgs::msg::Image rgb_msg;
         rgb_msg.header.stamp = stamp;
         rgb_msg.header.frame_id = "camera";
         rgb_msg.height = CAM_H;
         rgb_msg.width  = CAM_W;
         rgb_msg.encoding = "rgb8";
-        rgb_msg.is_bigendian = false;
         rgb_msg.step = CAM_W * 3;
-
         rgb_msg.data.resize(CAM_W * CAM_H * 3);
         memcpy(rgb_msg.data.data(), cam_buf_, rgb_msg.data.size());
 
         rgb_pub_->publish(rgb_msg);
+
+        /* ---------- camera_info ---------- */
+        cam_info_.header = rgb_msg.header;
+        caminfo_pub_->publish(cam_info_);
 
         /* ---------- CUDA + TRT ---------- */
         cudaMemcpyAsync(
             d_rgb_, cam_buf_,
             CAM_W * CAM_H * 3,
             cudaMemcpyHostToDevice,
-            stream_
-        );
+            stream_);
 
         cuda_preprocess(
             d_rgb_, d_input_,
             CAM_W, CAM_H,
-            NET_W, NET_H
-        );
+            NET_W, NET_H);
 
         ctx_->enqueueV3(stream_);
         cudaStreamSynchronize(stream_);
 
-        /* ---------- Publish depth_raw ---------- */
+        /* ---------- depth_raw ---------- */
         sensor_msgs::msg::Image depth_msg;
         depth_msg.header = rgb_msg.header;
         depth_msg.height = NET_H;
         depth_msg.width  = NET_W;
         depth_msg.encoding = "32FC1";
-        depth_msg.is_bigendian = false;
         depth_msg.step = NET_W * sizeof(float);
-
         depth_msg.data.resize(depth_msg.step * depth_msg.height);
 
         cudaMemcpy(
             depth_msg.data.data(),
             d_output_,
             depth_msg.data.size(),
-            cudaMemcpyDeviceToHost
-        );
+            cudaMemcpyDeviceToHost);
 
         depth_pub_->publish(depth_msg);
 
