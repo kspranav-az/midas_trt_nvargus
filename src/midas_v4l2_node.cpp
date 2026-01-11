@@ -14,20 +14,19 @@
 #include <vector>
 #include <chrono>
 #include <stdexcept>
-
+#include <cstring>
 
 #include <ament_index_cpp/get_package_share_directory.hpp>
 
 using namespace nvinfer1;
 
-/* ---------------- CONFIG ---------------- */
+/* ================= CONFIG ================= */
 #define CAM_W 1280
 #define CAM_H 720
 #define NET_W 256
 #define NET_H 256
-/* #define ENGINE_PATH "midas_fp16.engine" */
 
-/* -------- CUDA preprocess -------- */
+/* ================= CUDA PREPROCESS ================= */
 extern "C" void cuda_preprocess(
     unsigned char* src,
     float* dst,
@@ -35,13 +34,12 @@ extern "C" void cuda_preprocess(
     int dstW, int dstH
 );
 
-
+/* ================= ENGINE PATH ================= */
 std::string ENGINE_PATH =
   ament_index_cpp::get_package_share_directory("midas_trt_nvargus") +
   "/models/midas_fp16.engine";
 
-
-/* -------- TensorRT Logger -------- */
+/* ================= TRT LOGGER ================= */
 class Logger : public ILogger {
 public:
     void log(Severity s, const char* msg) noexcept override {
@@ -53,21 +51,23 @@ public:
 /* ================= NODE ================= */
 class MidasV4L2Node : public rclcpp::Node {
 public:
-    MidasV4L2Node()
-    : Node("midas_v4l2_node")
+    MidasV4L2Node() : Node("midas_v4l2_node")
     {
-        RCLCPP_INFO(
-            get_logger(),
-            "V4L2 → CUDA → TensorRT → ROS2 (/midas/depth)"
-        );
+        RCLCPP_INFO(get_logger(),
+            "V4L2 → CUDA → TensorRT → ROS2 (image_raw + depth_raw)");
 
         init_camera();
         init_trt();
 
-        pub_ = create_publisher<sensor_msgs::msg::Image>(
-    "/midas/depth",
-    rclcpp::QoS(rclcpp::KeepLast(5)).reliable());
+        rgb_pub_ = create_publisher<sensor_msgs::msg::Image>(
+            "/camera/image_raw",
+            rclcpp::SensorDataQoS()
+        );
 
+        depth_pub_ = create_publisher<sensor_msgs::msg::Image>(
+            "/camera/depth_raw",
+            rclcpp::SensorDataQoS()
+        );
 
         timer_ = create_wall_timer(
             std::chrono::milliseconds(1),
@@ -75,29 +75,40 @@ public:
         );
     }
 
-private:
-    /* -------- Camera -------- */
-    int cam_fd_ = -1;
-    void* cam_buf_ = nullptr;
-    size_t cam_buf_len_ = 0;
+    ~MidasV4L2Node()
+    {
+        cudaStreamDestroy(stream_);
+        cudaFree(d_rgb_);
+        cudaFree(d_input_);
+        cudaFree(d_output_);
+        munmap(cam_buf_, cam_buf_len_);
+        close(cam_fd_);
+    }
 
-    /* -------- TensorRT -------- */
-    IExecutionContext* ctx_ = nullptr;
-    float* d_input_ = nullptr;
-    float* d_output_ = nullptr;
-    unsigned char* d_rgb_ = nullptr;
+private:
+    /* ================= CAMERA ================= */
+    int cam_fd_{-1};
+    void* cam_buf_{nullptr};
+    size_t cam_buf_len_{0};
+
+    /* ================= TENSORRT ================= */
+    IExecutionContext* ctx_{nullptr};
+    float* d_input_{nullptr};
+    float* d_output_{nullptr};
+    unsigned char* d_rgb_{nullptr};
     cudaStream_t stream_{};
 
-    /* -------- ROS -------- */
-    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr pub_;
+    /* ================= ROS ================= */
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr rgb_pub_;
+    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr depth_pub_;
     rclcpp::TimerBase::SharedPtr timer_;
 
-    /* -------- FPS -------- */
-    int frames_ = 0;
+    /* ================= FPS ================= */
+    int frames_{0};
     std::chrono::steady_clock::time_point t0_ =
         std::chrono::steady_clock::now();
 
-    /* ================= CAMERA ================= */
+    /* ================= CAMERA INIT ================= */
     void init_camera()
     {
         cam_fd_ = open("/dev/video0", O_RDWR);
@@ -126,11 +137,9 @@ private:
 
         cam_buf_len_ = buf.length;
         cam_buf_ = mmap(
-            nullptr,
-            buf.length,
+            nullptr, buf.length,
             PROT_READ | PROT_WRITE,
-            MAP_SHARED,
-            cam_fd_,
+            MAP_SHARED, cam_fd_,
             buf.m.offset
         );
 
@@ -140,7 +149,7 @@ private:
         ioctl(cam_fd_, VIDIOC_STREAMON, &type);
     }
 
-    /* ================= TENSORRT ================= */
+    /* ================= TRT INIT ================= */
     void init_trt()
     {
         std::ifstream f(ENGINE_PATH, std::ios::binary);
@@ -181,17 +190,33 @@ private:
 
         ioctl(cam_fd_, VIDIOC_DQBUF, &buf);
 
+        auto stamp = now();
+
+        /* ---------- Publish image_raw ---------- */
+        sensor_msgs::msg::Image rgb_msg;
+        rgb_msg.header.stamp = stamp;
+        rgb_msg.header.frame_id = "camera";
+        rgb_msg.height = CAM_H;
+        rgb_msg.width  = CAM_W;
+        rgb_msg.encoding = "rgb8";
+        rgb_msg.is_bigendian = false;
+        rgb_msg.step = CAM_W * 3;
+
+        rgb_msg.data.resize(CAM_W * CAM_H * 3);
+        memcpy(rgb_msg.data.data(), cam_buf_, rgb_msg.data.size());
+
+        rgb_pub_->publish(rgb_msg);
+
+        /* ---------- CUDA + TRT ---------- */
         cudaMemcpyAsync(
-            d_rgb_,
-            cam_buf_,
+            d_rgb_, cam_buf_,
             CAM_W * CAM_H * 3,
             cudaMemcpyHostToDevice,
             stream_
         );
 
         cuda_preprocess(
-            d_rgb_,
-            d_input_,
+            d_rgb_, d_input_,
             CAM_W, CAM_H,
             NET_W, NET_H
         );
@@ -199,27 +224,25 @@ private:
         ctx_->enqueueV3(stream_);
         cudaStreamSynchronize(stream_);
 
-        /* ---------- ROS Image ---------- */
-        sensor_msgs::msg::Image msg;
-        msg.header.stamp = now();
-        msg.header.frame_id = "camera";
-        msg.height = NET_H;
-        msg.width = NET_W;
-        msg.encoding = "32FC1";
-        msg.is_bigendian = false;
-        msg.step = NET_W * sizeof(float);
+        /* ---------- Publish depth_raw ---------- */
+        sensor_msgs::msg::Image depth_msg;
+        depth_msg.header = rgb_msg.header;
+        depth_msg.height = NET_H;
+        depth_msg.width  = NET_W;
+        depth_msg.encoding = "32FC1";
+        depth_msg.is_bigendian = false;
+        depth_msg.step = NET_W * sizeof(float);
 
-        /* ✅ CORRECT SIZE */
-        msg.data.resize(msg.step * msg.height);
+        depth_msg.data.resize(depth_msg.step * depth_msg.height);
 
         cudaMemcpy(
-            msg.data.data(),
+            depth_msg.data.data(),
             d_output_,
-            msg.data.size(),
+            depth_msg.data.size(),
             cudaMemcpyDeviceToHost
         );
 
-        pub_->publish(msg);
+        depth_pub_->publish(depth_msg);
 
         ioctl(cam_fd_, VIDIOC_QBUF, &buf);
 
