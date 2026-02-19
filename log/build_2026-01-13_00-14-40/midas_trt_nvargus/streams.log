@@ -1,0 +1,98 @@
+[0.019s] Invoking command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /workspaces/ros2_ws/src/midas_trt_nvargus -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus
+[0.130s] -- The C compiler identification is GNU 11.4.0
+[0.253s] -- The CXX compiler identification is GNU 11.4.0
+[0.277s] -- Detecting C compiler ABI info
+[0.435s] -- Detecting C compiler ABI info - done
+[0.460s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.461s] -- Detecting C compile features
+[0.462s] -- Detecting C compile features - done
+[0.473s] -- Detecting CXX compiler ABI info
+[0.650s] -- Detecting CXX compiler ABI info - done
+[0.676s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.676s] -- Detecting CXX compile features
+[0.678s] -- Detecting CXX compile features - done
+[2.792s] -- The CUDA compiler identification is NVIDIA 12.6.68
+[2.806s] -- Detecting CUDA compiler ABI info
+[4.825s] -- Detecting CUDA compiler ABI info - done
+[4.907s] -- Check for working CUDA compiler: /usr/local/cuda-12.6/bin/nvcc - skipped
+[4.907s] -- Detecting CUDA compile features
+[4.908s] -- Detecting CUDA compile features - done
+[4.913s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[5.261s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[5.409s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[5.500s] -- Found rclcpp: 16.0.16 (/opt/ros/humble/share/rclcpp/cmake)
+[5.592s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[5.601s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[5.617s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[5.640s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[5.671s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[5.755s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[5.760s] -- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[5.922s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[5.989s] -- Found FastRTPS: /opt/ros/humble/include  
+[6.068s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[6.085s] -- Looking for pthread.h
+[6.239s] -- Looking for pthread.h - found
+[6.240s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[6.410s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[6.413s] -- Found Threads: TRUE  
+[6.544s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[6.609s] -- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+[6.610s] -- Checking for modules 'gstreamer-1.0;gstreamer-app-1.0;gstreamer-allocators-1.0'
+[6.653s] --   Found gstreamer-1.0, version 1.20.3
+[6.678s] --   Found gstreamer-app-1.0, version 1.20.1
+[6.702s] --   Found gstreamer-allocators-1.0, version 1.20.1
+[6.960s] -- Configuring done
+[7.040s] -- Generating done
+[7.063s] -- Build files have been written to: /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus
+[7.091s] Invoked command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /workspaces/ros2_ws/src/midas_trt_nvargus -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus
+[7.096s] Invoking command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus -- -j6 -l6
+[7.208s] [ 16%] [32mBuilding CXX object CMakeFiles/midas_nvargus_node.dir/src/midas_nvargus_node.cpp.o[0m
+[7.209s] [ 16%] [32mBuilding CXX object CMakeFiles/virtual_lidar_test_node.dir/src/virtual_lidar_test_node.cpp.o[0m
+[7.209s] [ 16%] [32mBuilding CUDA object CMakeFiles/virtual_lidar_test_node.dir/src/cuda_virtual_lidar.cu.o[0m
+[7.210s] [ 22%] [32mBuilding CXX object CMakeFiles/virtual_lidar_from_depth_node.dir/src/virtual_lidar_from_depth_node.cpp.o[0m
+[7.211s] [ 27%] [32mBuilding CXX object CMakeFiles/midas_pointcloud_node.dir/src/midas_pointcloud_node.cpp.o[0m
+[7.213s] [ 33%] [32mBuilding CXX object CMakeFiles/midas_v4l2_node.dir/src/midas_v4l2_node.cpp.o[0m
+[9.336s] [ 38%] [32mBuilding CUDA object CMakeFiles/midas_nvargus_node.dir/src/cuda_preprocess_nv12.cu.o[0m
+[11.915s] [ 44%] [32mBuilding CUDA object CMakeFiles/midas_v4l2_node.dir/src/cuda_preprocess.cu.o[0m
+[14.074s] [ 50%] [32mBuilding CUDA object CMakeFiles/virtual_lidar_from_depth_node.dir/src/cuda_virtual_lidar.cu.o[0m
+[18.542s] [ 55%] [32m[1mLinking CUDA device code CMakeFiles/virtual_lidar_test_node.dir/cmake_device_link.o[0m
+[18.685s] [ 61%] [32m[1mLinking CXX executable virtual_lidar_test_node[0m
+[19.158s] [ 61%] Built target virtual_lidar_test_node
+[19.988s] [ 66%] [32m[1mLinking CUDA device code CMakeFiles/midas_nvargus_node.dir/cmake_device_link.o[0m
+[20.137s] [ 72%] [32m[1mLinking CXX executable midas_nvargus_node[0m
+[20.149s] [ 77%] [32m[1mLinking CUDA device code CMakeFiles/midas_v4l2_node.dir/cmake_device_link.o[0m
+[20.304s] [ 83%] [32m[1mLinking CXX executable midas_v4l2_node[0m
+[20.726s] [ 83%] Built target midas_nvargus_node
+[20.835s] [ 83%] Built target midas_v4l2_node
+[28.063s] [ 88%] [32m[1mLinking CUDA device code CMakeFiles/virtual_lidar_from_depth_node.dir/cmake_device_link.o[0m
+[28.202s] [ 94%] [32m[1mLinking CXX executable virtual_lidar_from_depth_node[0m
+[28.318s] [100%] [32m[1mLinking CXX executable midas_pointcloud_node[0m
+[29.148s] [100%] Built target virtual_lidar_from_depth_node
+[29.205s] [100%] Built target midas_pointcloud_node
+[29.233s] Invoked command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus -- -j6 -l6
+[29.261s] Invoking command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus
+[29.279s] -- Install configuration: ""
+[29.280s] -- Execute custom install script
+[29.281s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_nvargus_node
+[29.301s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_v4l2_node
+[29.322s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_pointcloud_node
+[29.343s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/virtual_lidar_test_node
+[29.365s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/virtual_lidar_from_depth_node
+[29.386s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/models/midas_fp16.engine
+[29.407s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/package_run_dependencies/midas_trt_nvargus
+[29.427s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/parent_prefix_path/midas_trt_nvargus
+[29.448s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/ament_prefix_path.sh
+[29.468s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/ament_prefix_path.dsv
+[29.488s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/path.sh
+[29.508s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/path.dsv
+[29.529s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.bash
+[29.548s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.sh
+[29.568s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.zsh
+[29.588s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.dsv
+[29.609s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/package.dsv
+[29.631s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/packages/midas_trt_nvargus
+[29.651s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/cmake/midas_trt_nvargusConfig.cmake
+[29.671s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/cmake/midas_trt_nvargusConfig-version.cmake
+[29.692s] -- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/package.xml
+[29.717s] Invoked command in '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus

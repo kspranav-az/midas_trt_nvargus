@@ -83,11 +83,69 @@ ament_target_dependencies(midas_pointcloud_node
   sensor_msgs
 )
 
+add_executable(virtual_lidar_test_node
+  src/virtual_lidar_test_node.cpp
+  src/cuda_virtual_lidar.cu
+)
+
+set_target_properties(virtual_lidar_test_node PROPERTIES
+  CUDA_SEPARABLE_COMPILATION ON
+)
+
+target_include_directories(virtual_lidar_test_node PUBLIC
+  include
+)
+
+target_link_libraries(virtual_lidar_test_node
+  cudart
+)
+
+ament_target_dependencies(virtual_lidar_test_node
+  rclcpp
+  sensor_msgs
+)
+
+add_executable(virtual_lidar_from_depth_node
+  src/virtual_lidar_from_depth_node.cpp
+  src/cuda_virtual_lidar.cu
+)
+
+set_target_properties(virtual_lidar_from_depth_node PROPERTIES
+  CUDA_SEPARABLE_COMPILATION ON
+)
+
+target_include_directories(virtual_lidar_from_depth_node PUBLIC
+  include
+)
+
+target_link_libraries(virtual_lidar_from_depth_node
+  cudart
+)
+
+ament_target_dependencies(virtual_lidar_from_depth_node
+  rclcpp
+  sensor_msgs
+)
+
+
+add_executable(viz_bridge_node
+  src/viz_bridge_node.cpp
+)
+
+ament_target_dependencies(viz_bridge_node
+  rclcpp
+  sensor_msgs
+)
+
+
 install(TARGETS
   midas_nvargus_node
   midas_v4l2_node
   midas_pointcloud_node
-  DESTINATION lib/${PROJECT_NAME}
+ virtual_lidar_test_node
+virtual_lidar_from_depth_node
+viz_bridge_node
+DESTINATION lib/${PROJECT_NAME}
 )
 
 install(DIRECTORY models

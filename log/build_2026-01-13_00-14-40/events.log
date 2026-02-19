@@ -1,0 +1,401 @@
+[0.000000] (-) TimerEvent: {}
+[0.000588] (midas_trt_nvargus) JobQueued: {'identifier': 'midas_trt_nvargus', 'dependencies': OrderedDict()}
+[0.001130] (midas_trt_nvargus) JobStarted: {'identifier': 'midas_trt_nvargus'}
+[0.017967] (midas_trt_nvargus) JobProgress: {'identifier': 'midas_trt_nvargus', 'progress': 'cmake'}
+[0.018959] (midas_trt_nvargus) Command: {'cmd': ['/usr/bin/cmake', '/workspaces/ros2_ws/src/midas_trt_nvargus', '-DAMENT_CMAKE_SYMLINK_INSTALL=1', '-DCMAKE_INSTALL_PREFIX=/workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus'], 'cwd': '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CONDA_PROMPT_MODIFIER', ''), ('USER', 'indiflo'), ('SSH_CLIENT', '192.168.29.2 63291 22'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/workspaces/ros2_ws/install/navigation_runner/lib:/workspaces/ros2_ws/install/map_manager/lib:/workspaces/ros2_ws/install/onboard_detector/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/indiflo'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/workspaces/ros2_ws'), ('SSH_TTY', '/dev/pts/2'), ('JETSON_L4T', '36.4.7'), ('ROS_PYTHON_VERSION', '3'), ('JETSON_MODEL', 'NVIDIA Jetson Orin NX Engineering Reference Developer Kit'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/indiflo/miniconda3'), ('COLCON_PREFIX_PATH', '/workspaces/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'indiflo'), ('JETSON_MODULE', 'NVIDIA Jetson Orin Nano (8GB ram)'), ('JETSON_SERIAL_NUMBER', '1423424347929'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '6'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/indiflo/.local/bin:/home/indiflo/miniconda3/condabin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_US.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('JETSON_SOC', 'tegra234'), ('AMENT_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/indiflo/miniconda3/bin/python'), ('SHELL', '/bin/bash'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', ''), ('_CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('JETSON_CUDA_ARCH_BIN', '8.7'), ('PWD', '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus'), ('LC_ALL', 'en_US.UTF-8'), ('CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('SSH_CONNECTION', '192.168.29.2 63291 192.168.29.83 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/workspaces/ros2_ws/install/navigation_runner/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/map_manager/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/onboard_detector/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('CONDA_PREFIX', ''), ('COLCON', '1'), ('JETSON_JETPACK', ''), ('CMAKE_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('JETSON_P_NUMBER', 'p3767-0003')]), 'shell': False}
+[0.099494] (-) TimerEvent: {}
+[0.131253] (midas_trt_nvargus) StdoutLine: {'line': b'-- The C compiler identification is GNU 11.4.0\n'}
+[0.199687] (-) TimerEvent: {}
+[0.254186] (midas_trt_nvargus) StdoutLine: {'line': b'-- The CXX compiler identification is GNU 11.4.0\n'}
+[0.277983] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting C compiler ABI info\n'}
+[0.300052] (-) TimerEvent: {}
+[0.400981] (-) TimerEvent: {}
+[0.436182] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting C compiler ABI info - done\n'}
+[0.461333] (midas_trt_nvargus) StdoutLine: {'line': b'-- Check for working C compiler: /usr/bin/cc - skipped\n'}
+[0.462196] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting C compile features\n'}
+[0.463535] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting C compile features - done\n'}
+[0.474448] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info\n'}
+[0.501143] (-) TimerEvent: {}
+[0.601823] (-) TimerEvent: {}
+[0.650426] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CXX compiler ABI info - done\n'}
+[0.676461] (midas_trt_nvargus) StdoutLine: {'line': b'-- Check for working CXX compiler: /usr/bin/c++ - skipped\n'}
+[0.677333] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CXX compile features\n'}
+[0.679056] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CXX compile features - done\n'}
+[0.702028] (-) TimerEvent: {}
+[0.802807] (-) TimerEvent: {}
+[0.903462] (-) TimerEvent: {}
+[1.004106] (-) TimerEvent: {}
+[1.104786] (-) TimerEvent: {}
+[1.205451] (-) TimerEvent: {}
+[1.306124] (-) TimerEvent: {}
+[1.406814] (-) TimerEvent: {}
+[1.507493] (-) TimerEvent: {}
+[1.608289] (-) TimerEvent: {}
+[1.708994] (-) TimerEvent: {}
+[1.809666] (-) TimerEvent: {}
+[1.910353] (-) TimerEvent: {}
+[2.011045] (-) TimerEvent: {}
+[2.111735] (-) TimerEvent: {}
+[2.212433] (-) TimerEvent: {}
+[2.313118] (-) TimerEvent: {}
+[2.413795] (-) TimerEvent: {}
+[2.514458] (-) TimerEvent: {}
+[2.615156] (-) TimerEvent: {}
+[2.715858] (-) TimerEvent: {}
+[2.792392] (midas_trt_nvargus) StdoutLine: {'line': b'-- The CUDA compiler identification is NVIDIA 12.6.68\n'}
+[2.806943] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CUDA compiler ABI info\n'}
+[2.815974] (-) TimerEvent: {}
+[2.916558] (-) TimerEvent: {}
+[3.017193] (-) TimerEvent: {}
+[3.117863] (-) TimerEvent: {}
+[3.218514] (-) TimerEvent: {}
+[3.319213] (-) TimerEvent: {}
+[3.419955] (-) TimerEvent: {}
+[3.520636] (-) TimerEvent: {}
+[3.621310] (-) TimerEvent: {}
+[3.722016] (-) TimerEvent: {}
+[3.822700] (-) TimerEvent: {}
+[3.923377] (-) TimerEvent: {}
+[4.024039] (-) TimerEvent: {}
+[4.124708] (-) TimerEvent: {}
+[4.225418] (-) TimerEvent: {}
+[4.326476] (-) TimerEvent: {}
+[4.427175] (-) TimerEvent: {}
+[4.527857] (-) TimerEvent: {}
+[4.628562] (-) TimerEvent: {}
+[4.729261] (-) TimerEvent: {}
+[4.825965] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CUDA compiler ABI info - done\n'}
+[4.829410] (-) TimerEvent: {}
+[4.907486] (midas_trt_nvargus) StdoutLine: {'line': b'-- Check for working CUDA compiler: /usr/local/cuda-12.6/bin/nvcc - skipped\n'}
+[4.908188] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CUDA compile features\n'}
+[4.908744] (midas_trt_nvargus) StdoutLine: {'line': b'-- Detecting CUDA compile features - done\n'}
+[4.913775] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)\n'}
+[4.929576] (-) TimerEvent: {}
+[5.030173] (-) TimerEvent: {}
+[5.130770] (-) TimerEvent: {}
+[5.231382] (-) TimerEvent: {}
+[5.261728] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter \n'}
+[5.331521] (-) TimerEvent: {}
+[5.409836] (midas_trt_nvargus) StdoutLine: {'line': b'-- Override CMake install command with custom implementation using symlinks instead of copying resources\n'}
+[5.431687] (-) TimerEvent: {}
+[5.500796] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rclcpp: 16.0.16 (/opt/ros/humble/share/rclcpp/cmake)\n'}
+[5.531854] (-) TimerEvent: {}
+[5.593127] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)\n'}
+[5.602480] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)\n'}
+[5.618501] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)\n'}
+[5.631962] (-) TimerEvent: {}
+[5.641442] (midas_trt_nvargus) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c\n'}
+[5.672584] (midas_trt_nvargus) StdoutLine: {'line': b'-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp\n'}
+[5.732134] (-) TimerEvent: {}
+[5.756332] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)\n'}
+[5.761665] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)\n'}
+[5.832305] (-) TimerEvent: {}
+[5.922954] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  \n'}
+[5.932409] (-) TimerEvent: {}
+[5.989542] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found FastRTPS: /opt/ros/humble/include  \n'}
+[6.032602] (-) TimerEvent: {}
+[6.069447] (midas_trt_nvargus) StdoutLine: {'line': b"-- Using RMW implementation 'rmw_fastrtps_cpp' as default\n"}
+[6.086099] (midas_trt_nvargus) StdoutLine: {'line': b'-- Looking for pthread.h\n'}
+[6.132781] (-) TimerEvent: {}
+[6.233473] (-) TimerEvent: {}
+[6.240296] (midas_trt_nvargus) StdoutLine: {'line': b'-- Looking for pthread.h - found\n'}
+[6.241056] (midas_trt_nvargus) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD\n'}
+[6.333653] (-) TimerEvent: {}
+[6.410648] (midas_trt_nvargus) StdoutLine: {'line': b'-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success\n'}
+[6.414346] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found Threads: TRUE  \n'}
+[6.433774] (-) TimerEvent: {}
+[6.534409] (-) TimerEvent: {}
+[6.545598] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)\n'}
+[6.609570] (midas_trt_nvargus) StdoutLine: {'line': b'-- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") \n'}
+[6.611013] (midas_trt_nvargus) StdoutLine: {'line': b"-- Checking for modules 'gstreamer-1.0;gstreamer-app-1.0;gstreamer-allocators-1.0'\n"}
+[6.634578] (-) TimerEvent: {}
+[6.653775] (midas_trt_nvargus) StdoutLine: {'line': b'--   Found gstreamer-1.0, version 1.20.3\n'}
+[6.679496] (midas_trt_nvargus) StdoutLine: {'line': b'--   Found gstreamer-app-1.0, version 1.20.1\n'}
+[6.703379] (midas_trt_nvargus) StdoutLine: {'line': b'--   Found gstreamer-allocators-1.0, version 1.20.1\n'}
+[6.734764] (-) TimerEvent: {}
+[6.835475] (-) TimerEvent: {}
+[6.936270] (-) TimerEvent: {}
+[6.960611] (midas_trt_nvargus) StdoutLine: {'line': b'-- Configuring done\n'}
+[7.036410] (-) TimerEvent: {}
+[7.040637] (midas_trt_nvargus) StdoutLine: {'line': b'-- Generating done\n'}
+[7.064004] (midas_trt_nvargus) StdoutLine: {'line': b'-- Build files have been written to: /workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus\n'}
+[7.091485] (midas_trt_nvargus) CommandEnded: {'returncode': 0}
+[7.093083] (midas_trt_nvargus) JobProgress: {'identifier': 'midas_trt_nvargus', 'progress': 'build'}
+[7.095558] (midas_trt_nvargus) Command: {'cmd': ['/usr/bin/cmake', '--build', '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus', '--', '-j6', '-l6'], 'cwd': '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CONDA_PROMPT_MODIFIER', ''), ('USER', 'indiflo'), ('SSH_CLIENT', '192.168.29.2 63291 22'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/workspaces/ros2_ws/install/navigation_runner/lib:/workspaces/ros2_ws/install/map_manager/lib:/workspaces/ros2_ws/install/onboard_detector/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/indiflo'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/workspaces/ros2_ws'), ('SSH_TTY', '/dev/pts/2'), ('JETSON_L4T', '36.4.7'), ('ROS_PYTHON_VERSION', '3'), ('JETSON_MODEL', 'NVIDIA Jetson Orin NX Engineering Reference Developer Kit'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/indiflo/miniconda3'), ('COLCON_PREFIX_PATH', '/workspaces/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'indiflo'), ('JETSON_MODULE', 'NVIDIA Jetson Orin Nano (8GB ram)'), ('JETSON_SERIAL_NUMBER', '1423424347929'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '6'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/indiflo/.local/bin:/home/indiflo/miniconda3/condabin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_US.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('JETSON_SOC', 'tegra234'), ('AMENT_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/indiflo/miniconda3/bin/python'), ('SHELL', '/bin/bash'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', ''), ('_CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('JETSON_CUDA_ARCH_BIN', '8.7'), ('PWD', '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus'), ('LC_ALL', 'en_US.UTF-8'), ('CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('SSH_CONNECTION', '192.168.29.2 63291 192.168.29.83 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/workspaces/ros2_ws/install/navigation_runner/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/map_manager/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/onboard_detector/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('CONDA_PREFIX', ''), ('COLCON', '1'), ('JETSON_JETPACK', ''), ('CMAKE_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('JETSON_P_NUMBER', 'p3767-0003')]), 'shell': False}
+[7.136609] (-) TimerEvent: {}
+[7.209440] (midas_trt_nvargus) StdoutLine: {'line': b'[ 16%] \x1b[32mBuilding CXX object CMakeFiles/midas_nvargus_node.dir/src/midas_nvargus_node.cpp.o\x1b[0m\n'}
+[7.209957] (midas_trt_nvargus) StdoutLine: {'line': b'[ 16%] \x1b[32mBuilding CXX object CMakeFiles/virtual_lidar_test_node.dir/src/virtual_lidar_test_node.cpp.o\x1b[0m\n'}
+[7.210271] (midas_trt_nvargus) StdoutLine: {'line': b'[ 16%] \x1b[32mBuilding CUDA object CMakeFiles/virtual_lidar_test_node.dir/src/cuda_virtual_lidar.cu.o\x1b[0m\n'}
+[7.211427] (midas_trt_nvargus) StdoutLine: {'line': b'[ 22%] \x1b[32mBuilding CXX object CMakeFiles/virtual_lidar_from_depth_node.dir/src/virtual_lidar_from_depth_node.cpp.o\x1b[0m\n'}
+[7.212179] (midas_trt_nvargus) StdoutLine: {'line': b'[ 27%] \x1b[32mBuilding CXX object CMakeFiles/midas_pointcloud_node.dir/src/midas_pointcloud_node.cpp.o\x1b[0m\n'}
+[7.214338] (midas_trt_nvargus) StdoutLine: {'line': b'[ 33%] \x1b[32mBuilding CXX object CMakeFiles/midas_v4l2_node.dir/src/midas_v4l2_node.cpp.o\x1b[0m\n'}
+[7.236800] (-) TimerEvent: {}
+[7.337798] (-) TimerEvent: {}
+[7.438838] (-) TimerEvent: {}
+[7.540130] (-) TimerEvent: {}
+[7.641127] (-) TimerEvent: {}
+[7.742116] (-) TimerEvent: {}
+[7.843212] (-) TimerEvent: {}
+[7.943995] (-) TimerEvent: {}
+[8.044779] (-) TimerEvent: {}
+[8.147842] (-) TimerEvent: {}
+[8.248803] (-) TimerEvent: {}
+[8.349569] (-) TimerEvent: {}
+[8.451450] (-) TimerEvent: {}
+[8.552234] (-) TimerEvent: {}
+[8.653334] (-) TimerEvent: {}
+[8.754527] (-) TimerEvent: {}
+[8.855628] (-) TimerEvent: {}
+[8.956446] (-) TimerEvent: {}
+[9.057225] (-) TimerEvent: {}
+[9.158046] (-) TimerEvent: {}
+[9.258854] (-) TimerEvent: {}
+[9.337108] (midas_trt_nvargus) StdoutLine: {'line': b'[ 38%] \x1b[32mBuilding CUDA object CMakeFiles/midas_nvargus_node.dir/src/cuda_preprocess_nv12.cu.o\x1b[0m\n'}
+[9.359060] (-) TimerEvent: {}
+[9.460148] (-) TimerEvent: {}
+[9.561272] (-) TimerEvent: {}
+[9.662427] (-) TimerEvent: {}
+[9.763549] (-) TimerEvent: {}
+[9.864635] (-) TimerEvent: {}
+[9.965675] (-) TimerEvent: {}
+[10.066375] (-) TimerEvent: {}
+[10.167510] (-) TimerEvent: {}
+[10.268610] (-) TimerEvent: {}
+[10.369660] (-) TimerEvent: {}
+[10.470695] (-) TimerEvent: {}
+[10.571800] (-) TimerEvent: {}
+[10.672885] (-) TimerEvent: {}
+[10.774006] (-) TimerEvent: {}
+[10.875030] (-) TimerEvent: {}
+[10.975745] (-) TimerEvent: {}
+[11.076537] (-) TimerEvent: {}
+[11.177366] (-) TimerEvent: {}
+[11.278177] (-) TimerEvent: {}
+[11.378963] (-) TimerEvent: {}
+[11.479765] (-) TimerEvent: {}
+[11.580605] (-) TimerEvent: {}
+[11.681422] (-) TimerEvent: {}
+[11.782284] (-) TimerEvent: {}
+[11.883085] (-) TimerEvent: {}
+[11.916249] (midas_trt_nvargus) StdoutLine: {'line': b'[ 44%] \x1b[32mBuilding CUDA object CMakeFiles/midas_v4l2_node.dir/src/cuda_preprocess.cu.o\x1b[0m\n'}
+[11.983277] (-) TimerEvent: {}
+[12.084010] (-) TimerEvent: {}
+[12.184765] (-) TimerEvent: {}
+[12.285544] (-) TimerEvent: {}
+[12.386246] (-) TimerEvent: {}
+[12.486960] (-) TimerEvent: {}
+[12.587743] (-) TimerEvent: {}
+[12.688650] (-) TimerEvent: {}
+[12.789402] (-) TimerEvent: {}
+[12.890155] (-) TimerEvent: {}
+[12.990871] (-) TimerEvent: {}
+[13.091632] (-) TimerEvent: {}
+[13.192388] (-) TimerEvent: {}
+[13.293143] (-) TimerEvent: {}
+[13.394001] (-) TimerEvent: {}
+[13.494766] (-) TimerEvent: {}
+[13.595544] (-) TimerEvent: {}
+[13.696308] (-) TimerEvent: {}
+[13.797059] (-) TimerEvent: {}
+[13.897840] (-) TimerEvent: {}
+[13.998623] (-) TimerEvent: {}
+[14.075442] (midas_trt_nvargus) StdoutLine: {'line': b'[ 50%] \x1b[32mBuilding CUDA object CMakeFiles/virtual_lidar_from_depth_node.dir/src/cuda_virtual_lidar.cu.o\x1b[0m\n'}
+[14.098841] (-) TimerEvent: {}
+[14.199581] (-) TimerEvent: {}
+[14.300335] (-) TimerEvent: {}
+[14.401020] (-) TimerEvent: {}
+[14.501730] (-) TimerEvent: {}
+[14.602416] (-) TimerEvent: {}
+[14.703131] (-) TimerEvent: {}
+[14.803890] (-) TimerEvent: {}
+[14.904703] (-) TimerEvent: {}
+[15.005570] (-) TimerEvent: {}
+[15.106294] (-) TimerEvent: {}
+[15.208811] (-) TimerEvent: {}
+[15.310930] (-) TimerEvent: {}
+[15.411668] (-) TimerEvent: {}
+[15.512386] (-) TimerEvent: {}
+[15.613121] (-) TimerEvent: {}
+[15.713870] (-) TimerEvent: {}
+[15.814630] (-) TimerEvent: {}
+[15.915372] (-) TimerEvent: {}
+[16.016108] (-) TimerEvent: {}
+[16.116824] (-) TimerEvent: {}
+[16.217647] (-) TimerEvent: {}
+[16.318395] (-) TimerEvent: {}
+[16.419186] (-) TimerEvent: {}
+[16.519911] (-) TimerEvent: {}
+[16.620653] (-) TimerEvent: {}
+[16.721385] (-) TimerEvent: {}
+[16.822121] (-) TimerEvent: {}
+[16.922880] (-) TimerEvent: {}
+[17.023613] (-) TimerEvent: {}
+[17.124325] (-) TimerEvent: {}
+[17.224998] (-) TimerEvent: {}
+[17.325672] (-) TimerEvent: {}
+[17.426358] (-) TimerEvent: {}
+[17.527001] (-) TimerEvent: {}
+[17.627679] (-) TimerEvent: {}
+[17.728426] (-) TimerEvent: {}
+[17.829154] (-) TimerEvent: {}
+[17.931523] (-) TimerEvent: {}
+[18.032560] (-) TimerEvent: {}
+[18.134099] (-) TimerEvent: {}
+[18.238451] (-) TimerEvent: {}
+[18.339202] (-) TimerEvent: {}
+[18.440217] (-) TimerEvent: {}
+[18.541236] (-) TimerEvent: {}
+[18.542873] (midas_trt_nvargus) StdoutLine: {'line': b'[ 55%] \x1b[32m\x1b[1mLinking CUDA device code CMakeFiles/virtual_lidar_test_node.dir/cmake_device_link.o\x1b[0m\n'}
+[18.641432] (-) TimerEvent: {}
+[18.685825] (midas_trt_nvargus) StdoutLine: {'line': b'[ 61%] \x1b[32m\x1b[1mLinking CXX executable virtual_lidar_test_node\x1b[0m\n'}
+[18.741636] (-) TimerEvent: {}
+[18.842674] (-) TimerEvent: {}
+[18.943831] (-) TimerEvent: {}
+[19.044865] (-) TimerEvent: {}
+[19.145922] (-) TimerEvent: {}
+[19.159174] (midas_trt_nvargus) StdoutLine: {'line': b'[ 61%] Built target virtual_lidar_test_node\n'}
+[19.246110] (-) TimerEvent: {}
+[19.346793] (-) TimerEvent: {}
+[19.447492] (-) TimerEvent: {}
+[19.548176] (-) TimerEvent: {}
+[19.648892] (-) TimerEvent: {}
+[19.749622] (-) TimerEvent: {}
+[19.850329] (-) TimerEvent: {}
+[19.951075] (-) TimerEvent: {}
+[19.989448] (midas_trt_nvargus) StdoutLine: {'line': b'[ 66%] \x1b[32m\x1b[1mLinking CUDA device code CMakeFiles/midas_nvargus_node.dir/cmake_device_link.o\x1b[0m\n'}
+[20.051265] (-) TimerEvent: {}
+[20.138141] (midas_trt_nvargus) StdoutLine: {'line': b'[ 72%] \x1b[32m\x1b[1mLinking CXX executable midas_nvargus_node\x1b[0m\n'}
+[20.150491] (midas_trt_nvargus) StdoutLine: {'line': b'[ 77%] \x1b[32m\x1b[1mLinking CUDA device code CMakeFiles/midas_v4l2_node.dir/cmake_device_link.o\x1b[0m\n'}
+[20.151337] (-) TimerEvent: {}
+[20.251914] (-) TimerEvent: {}
+[20.304748] (midas_trt_nvargus) StdoutLine: {'line': b'[ 83%] \x1b[32m\x1b[1mLinking CXX executable midas_v4l2_node\x1b[0m\n'}
+[20.352122] (-) TimerEvent: {}
+[20.453596] (-) TimerEvent: {}
+[20.554405] (-) TimerEvent: {}
+[20.655498] (-) TimerEvent: {}
+[20.726538] (midas_trt_nvargus) StdoutLine: {'line': b'[ 83%] Built target midas_nvargus_node\n'}
+[20.755668] (-) TimerEvent: {}
+[20.836339] (midas_trt_nvargus) StdoutLine: {'line': b'[ 83%] Built target midas_v4l2_node\n'}
+[20.855880] (-) TimerEvent: {}
+[20.957173] (-) TimerEvent: {}
+[21.058031] (-) TimerEvent: {}
+[21.158845] (-) TimerEvent: {}
+[21.259665] (-) TimerEvent: {}
+[21.360476] (-) TimerEvent: {}
+[21.461301] (-) TimerEvent: {}
+[21.562151] (-) TimerEvent: {}
+[21.662971] (-) TimerEvent: {}
+[21.763784] (-) TimerEvent: {}
+[21.864608] (-) TimerEvent: {}
+[21.965410] (-) TimerEvent: {}
+[22.066237] (-) TimerEvent: {}
+[22.167047] (-) TimerEvent: {}
+[22.267864] (-) TimerEvent: {}
+[22.368658] (-) TimerEvent: {}
+[22.469456] (-) TimerEvent: {}
+[22.570308] (-) TimerEvent: {}
+[22.671126] (-) TimerEvent: {}
+[22.771945] (-) TimerEvent: {}
+[22.872771] (-) TimerEvent: {}
+[22.973630] (-) TimerEvent: {}
+[23.074470] (-) TimerEvent: {}
+[23.175307] (-) TimerEvent: {}
+[23.276695] (-) TimerEvent: {}
+[23.378092] (-) TimerEvent: {}
+[23.478893] (-) TimerEvent: {}
+[23.579694] (-) TimerEvent: {}
+[23.680503] (-) TimerEvent: {}
+[23.781295] (-) TimerEvent: {}
+[23.882116] (-) TimerEvent: {}
+[23.982935] (-) TimerEvent: {}
+[24.083753] (-) TimerEvent: {}
+[24.184553] (-) TimerEvent: {}
+[24.285353] (-) TimerEvent: {}
+[24.386198] (-) TimerEvent: {}
+[24.486990] (-) TimerEvent: {}
+[24.587788] (-) TimerEvent: {}
+[24.688575] (-) TimerEvent: {}
+[24.789381] (-) TimerEvent: {}
+[24.890239] (-) TimerEvent: {}
+[24.991384] (-) TimerEvent: {}
+[25.092192] (-) TimerEvent: {}
+[25.193005] (-) TimerEvent: {}
+[25.293835] (-) TimerEvent: {}
+[25.394693] (-) TimerEvent: {}
+[25.495520] (-) TimerEvent: {}
+[25.596382] (-) TimerEvent: {}
+[25.697256] (-) TimerEvent: {}
+[25.798154] (-) TimerEvent: {}
+[25.898966] (-) TimerEvent: {}
+[25.999779] (-) TimerEvent: {}
+[26.100609] (-) TimerEvent: {}
+[26.201443] (-) TimerEvent: {}
+[26.302298] (-) TimerEvent: {}
+[26.403115] (-) TimerEvent: {}
+[26.503928] (-) TimerEvent: {}
+[26.604731] (-) TimerEvent: {}
+[26.705432] (-) TimerEvent: {}
+[26.806103] (-) TimerEvent: {}
+[26.906786] (-) TimerEvent: {}
+[27.007755] (-) TimerEvent: {}
+[27.108417] (-) TimerEvent: {}
+[27.209076] (-) TimerEvent: {}
+[27.309780] (-) TimerEvent: {}
+[27.410458] (-) TimerEvent: {}
+[27.511134] (-) TimerEvent: {}
+[27.611825] (-) TimerEvent: {}
+[27.712523] (-) TimerEvent: {}
+[27.813260] (-) TimerEvent: {}
+[27.914024] (-) TimerEvent: {}
+[28.014798] (-) TimerEvent: {}
+[28.063590] (midas_trt_nvargus) StdoutLine: {'line': b'[ 88%] \x1b[32m\x1b[1mLinking CUDA device code CMakeFiles/virtual_lidar_from_depth_node.dir/cmake_device_link.o\x1b[0m\n'}
+[28.114990] (-) TimerEvent: {}
+[28.202822] (midas_trt_nvargus) StdoutLine: {'line': b'[ 94%] \x1b[32m\x1b[1mLinking CXX executable virtual_lidar_from_depth_node\x1b[0m\n'}
+[28.215158] (-) TimerEvent: {}
+[28.316223] (-) TimerEvent: {}
+[28.319289] (midas_trt_nvargus) StdoutLine: {'line': b'[100%] \x1b[32m\x1b[1mLinking CXX executable midas_pointcloud_node\x1b[0m\n'}
+[28.416403] (-) TimerEvent: {}
+[28.517122] (-) TimerEvent: {}
+[28.617879] (-) TimerEvent: {}
+[28.718565] (-) TimerEvent: {}
+[28.819239] (-) TimerEvent: {}
+[28.919942] (-) TimerEvent: {}
+[29.020627] (-) TimerEvent: {}
+[29.121272] (-) TimerEvent: {}
+[29.149020] (midas_trt_nvargus) StdoutLine: {'line': b'[100%] Built target virtual_lidar_from_depth_node\n'}
+[29.205192] (midas_trt_nvargus) StdoutLine: {'line': b'[100%] Built target midas_pointcloud_node\n'}
+[29.221767] (-) TimerEvent: {}
+[29.233688] (midas_trt_nvargus) CommandEnded: {'returncode': 0}
+[29.236950] (midas_trt_nvargus) JobProgress: {'identifier': 'midas_trt_nvargus', 'progress': 'install'}
+[29.260506] (midas_trt_nvargus) Command: {'cmd': ['/usr/bin/cmake', '--install', '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus'], 'cwd': '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus', 'env': OrderedDict([('LESSOPEN', '| /usr/bin/lesspipe %s'), ('CONDA_PROMPT_MODIFIER', ''), ('USER', 'indiflo'), ('SSH_CLIENT', '192.168.29.2 63291 22'), ('XDG_SESSION_TYPE', 'tty'), ('SHLVL', '1'), ('LD_LIBRARY_PATH', '/workspaces/ros2_ws/install/navigation_runner/lib:/workspaces/ros2_ws/install/map_manager/lib:/workspaces/ros2_ws/install/onboard_detector/lib:/opt/ros/humble/opt/rviz_ogre_vendor/lib:/opt/ros/humble/lib/aarch64-linux-gnu:/opt/ros/humble/lib:/usr/local/cuda-12.6/lib64:'), ('MOTD_SHOWN', 'pam'), ('HOME', '/home/indiflo'), ('CONDA_SHLVL', '0'), ('OLDPWD', '/workspaces/ros2_ws'), ('SSH_TTY', '/dev/pts/2'), ('JETSON_L4T', '36.4.7'), ('ROS_PYTHON_VERSION', '3'), ('JETSON_MODEL', 'NVIDIA Jetson Orin NX Engineering Reference Developer Kit'), ('DBUS_SESSION_BUS_ADDRESS', 'unix:path=/run/user/1000/bus'), ('_CE_M', ''), ('_CONDA_ROOT', '/home/indiflo/miniconda3'), ('COLCON_PREFIX_PATH', '/workspaces/ros2_ws/install'), ('ROS_DISTRO', 'humble'), ('LOGNAME', 'indiflo'), ('JETSON_MODULE', 'NVIDIA Jetson Orin Nano (8GB ram)'), ('JETSON_SERIAL_NUMBER', '1423424347929'), ('_', '/usr/bin/colcon'), ('ROS_VERSION', '2'), ('XDG_SESSION_CLASS', 'user'), ('TERM', 'xterm'), ('XDG_SESSION_ID', '6'), ('_CE_CONDA', ''), ('ROS_LOCALHOST_ONLY', '0'), ('PATH', '/home/indiflo/.local/bin:/home/indiflo/miniconda3/condabin:/opt/ros/humble/bin:/usr/local/cuda-12.6/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin'), ('XDG_RUNTIME_DIR', '/run/user/1000'), ('LANG', 'en_US.UTF-8'), ('LS_COLORS', 'rs=0:di=01;34:ln=01;36:mh=00:pi=40;33:so=01;35:do=01;35:bd=40;33;01:cd=40;33;01:or=40;31;01:mi=00:su=37;41:sg=30;43:ca=30;41:tw=30;42:ow=34;42:st=37;44:ex=01;32:*.tar=01;31:*.tgz=01;31:*.arc=01;31:*.arj=01;31:*.taz=01;31:*.lha=01;31:*.lz4=01;31:*.lzh=01;31:*.lzma=01;31:*.tlz=01;31:*.txz=01;31:*.tzo=01;31:*.t7z=01;31:*.zip=01;31:*.z=01;31:*.dz=01;31:*.gz=01;31:*.lrz=01;31:*.lz=01;31:*.lzo=01;31:*.xz=01;31:*.zst=01;31:*.tzst=01;31:*.bz2=01;31:*.bz=01;31:*.tbz=01;31:*.tbz2=01;31:*.tz=01;31:*.deb=01;31:*.rpm=01;31:*.jar=01;31:*.war=01;31:*.ear=01;31:*.sar=01;31:*.rar=01;31:*.alz=01;31:*.ace=01;31:*.zoo=01;31:*.cpio=01;31:*.7z=01;31:*.rz=01;31:*.cab=01;31:*.wim=01;31:*.swm=01;31:*.dwm=01;31:*.esd=01;31:*.jpg=01;35:*.jpeg=01;35:*.mjpg=01;35:*.mjpeg=01;35:*.gif=01;35:*.bmp=01;35:*.pbm=01;35:*.pgm=01;35:*.ppm=01;35:*.tga=01;35:*.xbm=01;35:*.xpm=01;35:*.tif=01;35:*.tiff=01;35:*.png=01;35:*.svg=01;35:*.svgz=01;35:*.mng=01;35:*.pcx=01;35:*.mov=01;35:*.mpg=01;35:*.mpeg=01;35:*.m2v=01;35:*.mkv=01;35:*.webm=01;35:*.webp=01;35:*.ogm=01;35:*.mp4=01;35:*.m4v=01;35:*.mp4v=01;35:*.vob=01;35:*.qt=01;35:*.nuv=01;35:*.wmv=01;35:*.asf=01;35:*.rm=01;35:*.rmvb=01;35:*.flc=01;35:*.avi=01;35:*.fli=01;35:*.flv=01;35:*.gl=01;35:*.dl=01;35:*.xcf=01;35:*.xwd=01;35:*.yuv=01;35:*.cgm=01;35:*.emf=01;35:*.ogv=01;35:*.ogx=01;35:*.aac=00;36:*.au=00;36:*.flac=00;36:*.m4a=00;36:*.mid=00;36:*.midi=00;36:*.mka=00;36:*.mp3=00;36:*.mpc=00;36:*.ogg=00;36:*.ra=00;36:*.wav=00;36:*.oga=00;36:*.opus=00;36:*.spx=00;36:*.xspf=00;36:'), ('JETSON_SOC', 'tegra234'), ('AMENT_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('CONDA_PYTHON_EXE', '/home/indiflo/miniconda3/bin/python'), ('SHELL', '/bin/bash'), ('LESSCLOSE', '/usr/bin/lesspipe %s %s'), ('CONDA_DEFAULT_ENV', ''), ('_CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('JETSON_CUDA_ARCH_BIN', '8.7'), ('PWD', '/workspaces/ros2_ws/src/midas_trt_nvargus/build/midas_trt_nvargus'), ('LC_ALL', 'en_US.UTF-8'), ('CONDA_EXE', '/home/indiflo/miniconda3/bin/conda'), ('SSH_CONNECTION', '192.168.29.2 63291 192.168.29.83 22'), ('XDG_DATA_DIRS', '/usr/share/gnome:/usr/local/share:/usr/share:/var/lib/snapd/desktop'), ('PYTHONPATH', '/workspaces/ros2_ws/install/navigation_runner/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/map_manager/local/lib/python3.10/dist-packages:/workspaces/ros2_ws/install/onboard_detector/local/lib/python3.10/dist-packages:/opt/ros/humble/lib/python3.10/site-packages:/opt/ros/humble/local/lib/python3.10/dist-packages'), ('CONDA_PREFIX', ''), ('COLCON', '1'), ('JETSON_JETPACK', ''), ('CMAKE_PREFIX_PATH', '/workspaces/ros2_ws/install/navigation_runner:/workspaces/ros2_ws/install/map_manager:/workspaces/ros2_ws/install/onboard_detector:/workspaces/ros2_ws/install/midas_trt_nvargus:/workspaces/ros2_ws/install/icm20948_ros2:/opt/ros/humble'), ('JETSON_P_NUMBER', 'p3767-0003')]), 'shell': False}
+[29.279828] (midas_trt_nvargus) StdoutLine: {'line': b'-- Install configuration: ""\n'}
+[29.280911] (midas_trt_nvargus) StdoutLine: {'line': b'-- Execute custom install script\n'}
+[29.281913] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_nvargus_node\n'}
+[29.302449] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_v4l2_node\n'}
+[29.321552] (-) TimerEvent: {}
+[29.323632] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/midas_pointcloud_node\n'}
+[29.344326] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/virtual_lidar_test_node\n'}
+[29.365732] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/lib/midas_trt_nvargus/virtual_lidar_from_depth_node\n'}
+[29.386911] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/models/midas_fp16.engine\n'}
+[29.408331] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/package_run_dependencies/midas_trt_nvargus\n'}
+[29.421762] (-) TimerEvent: {}
+[29.428433] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/parent_prefix_path/midas_trt_nvargus\n'}
+[29.448591] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/ament_prefix_path.sh\n'}
+[29.468758] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/ament_prefix_path.dsv\n'}
+[29.489051] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/path.sh\n'}
+[29.509408] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/environment/path.dsv\n'}
+[29.521854] (-) TimerEvent: {}
+[29.530527] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.bash\n'}
+[29.549526] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.sh\n'}
+[29.569118] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.zsh\n'}
+[29.588957] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/local_setup.dsv\n'}
+[29.610491] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/package.dsv\n'}
+[29.622052] (-) TimerEvent: {}
+[29.631572] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/ament_index/resource_index/packages/midas_trt_nvargus\n'}
+[29.652099] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/cmake/midas_trt_nvargusConfig.cmake\n'}
+[29.672065] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/cmake/midas_trt_nvargusConfig-version.cmake\n'}
+[29.692735] (midas_trt_nvargus) StdoutLine: {'line': b'-- Symlinking: /workspaces/ros2_ws/src/midas_trt_nvargus/install/midas_trt_nvargus/share/midas_trt_nvargus/package.xml\n'}
+[29.717293] (midas_trt_nvargus) CommandEnded: {'returncode': 0}
+[29.722429] (-) TimerEvent: {}
+[29.779477] (midas_trt_nvargus) JobEnded: {'identifier': 'midas_trt_nvargus', 'rc': 0}
+[29.781283] (-) EventReactorShutdown: {}
