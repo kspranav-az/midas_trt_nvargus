@@ -5,6 +5,8 @@
 #include <NvInfer.h>
 #include <cuda_runtime.h>
 
+#include <opencv2/opencv.hpp>
+
 #include <linux/videodev2.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
@@ -16,14 +18,13 @@
 #include <chrono>
 #include <stdexcept>
 #include <cstring>
+#include <algorithm>
 
 #include <ament_index_cpp/get_package_share_directory.hpp>
 
 using namespace nvinfer1;
 
 /* ================= CONFIG ================= */
-#define CAM_W 1280
-#define CAM_H 720
 #define NET_W 256
 #define NET_H 256
 
@@ -55,7 +56,8 @@ public:
     MidasV4L2Node() : Node("midas_v4l2_node")
     {
         RCLCPP_INFO(get_logger(),
-            "V4L2 → CUDA → TensorRT → ROS2 (image_raw + depth_raw + camera_info)");
+            "V4L2 (RG10) -> OpenCV debayer -> CUDA -> TensorRT -> ROS2"
+            " (image_raw + depth_raw + camera_info)");
 
         init_camera();
         init_trt();
@@ -93,6 +95,8 @@ private:
     int cam_fd_{-1};
     void* cam_buf_{nullptr};
     size_t cam_buf_len_{0};
+    int cam_w_{1280};
+    int cam_h_{720};
 
     /* ================= TENSORRT ================= */
     IExecutionContext* ctx_{nullptr};
@@ -123,22 +127,48 @@ private:
 
         v4l2_format fmt{};
         fmt.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
-        fmt.fmt.pix.width = CAM_W;
-        fmt.fmt.pix.height = CAM_H;
-        fmt.fmt.pix.pixelformat = V4L2_PIX_FMT_RGB24;
+        fmt.fmt.pix.width  = 1280;
+        fmt.fmt.pix.height = 720;
+        fmt.fmt.pix.pixelformat = V4L2_PIX_FMT_SRGGB10;
         fmt.fmt.pix.field = V4L2_FIELD_NONE;
-        ioctl(cam_fd_, VIDIOC_S_FMT, &fmt);
+
+        if (ioctl(cam_fd_, VIDIOC_S_FMT, &fmt) < 0)
+            throw std::runtime_error("VIDIOC_S_FMT failed");
+
+        cam_w_ = fmt.fmt.pix.width;
+        cam_h_ = fmt.fmt.pix.height;
+
+        RCLCPP_INFO(get_logger(),
+            "V4L2 negotiated: %dx%d, format: SRGGB10, sizeimage: %u",
+            cam_w_, cam_h_,
+            fmt.fmt.pix.sizeimage);
+
+        /* ---------- set frame rate to max (remove 2 Hz lock) ---------- */
+        v4l2_ext_control ctrls[1]{};
+        ctrls[0].id    = 0x009a200b;  // frame_rate
+        ctrls[0].value = 21000000;    // max = ~21 fps
+
+        v4l2_ext_controls ec{};
+        ec.ctrl_class = V4L2_CTRL_CLASS_CAMERA;
+        ec.count      = 1;
+        ec.controls   = ctrls;
+
+        if (ioctl(cam_fd_, VIDIOC_S_EXT_CTRLS, &ec) == 0) {
+            RCLCPP_INFO(get_logger(), "Frame rate set to %d", ctrls[0].value);
+        } else {
+            RCLCPP_WARN(get_logger(), "VIDIOC_S_EXT_CTRLS (frame_rate) failed");
+        }
 
         v4l2_requestbuffers req{};
-        req.count = 1;
-        req.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+        req.count  = 1;
+        req.type   = V4L2_BUF_TYPE_VIDEO_CAPTURE;
         req.memory = V4L2_MEMORY_MMAP;
         ioctl(cam_fd_, VIDIOC_REQBUFS, &req);
 
         v4l2_buffer buf{};
-        buf.type = req.type;
+        buf.type   = req.type;
         buf.memory = req.memory;
-        buf.index = 0;
+        buf.index  = 0;
         ioctl(cam_fd_, VIDIOC_QUERYBUF, &buf);
 
         cam_buf_len_ = buf.length;
@@ -155,15 +185,14 @@ private:
     /* ================= CAMERA INFO ================= */
     void init_camera_info()
     {
-        cam_info_.width  = CAM_W;
-        cam_info_.height = CAM_H;
+        cam_info_.width  = cam_w_;
+        cam_info_.height = cam_h_;
         cam_info_.distortion_model = "plumb_bob";
 
-        // Placeholder intrinsics (replace with calibration!)
-        double fx = CAM_W;
-        double fy = CAM_W;
-        double cx = CAM_W / 2.0;
-        double cy = CAM_H / 2.0;
+        double fx = cam_w_;
+        double fy = cam_w_;
+        double cx = cam_w_ / 2.0;
+        double cy = cam_h_ / 2.0;
 
         cam_info_.k = {fx, 0, cx,
                        0, fy, cy,
@@ -199,7 +228,7 @@ private:
 
         ctx_ = engine->createExecutionContext();
 
-        cudaMalloc(&d_rgb_, CAM_W * CAM_H * 3);
+        cudaMalloc(&d_rgb_,   cam_w_ * cam_h_ * 3);
         cudaMalloc(&d_input_, 3 * NET_W * NET_H * sizeof(float));
         cudaMalloc(&d_output_, NET_W * NET_H * sizeof(float));
 
@@ -215,22 +244,31 @@ private:
     void loop()
     {
         v4l2_buffer buf{};
-        buf.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
+        buf.type   = V4L2_BUF_TYPE_VIDEO_CAPTURE;
         buf.memory = V4L2_MEMORY_MMAP;
         ioctl(cam_fd_, VIDIOC_DQBUF, &buf);
 
         rclcpp::Time stamp = now();
 
-        /* ---------- image_raw ---------- */
+        /* ---------- Debayer RG10 -> RGB ---------- */
+        cv::Mat bayer16(cam_h_, cam_w_, CV_16UC1, cam_buf_);
+        cv::Mat bayer8;
+        // Hardware exposure doesn't affect raw V4L2; brighten via software scale
+        bayer16.convertTo(bayer8, CV_8UC1, 255.0 / 6000.0);
+
+        cv::Mat rgb_cv;
+        cv::cvtColor(bayer8, rgb_cv, cv::COLOR_BayerRG2RGB);
+
+        /* ---------- Publish RGB ---------- */
         sensor_msgs::msg::Image rgb_msg;
-        rgb_msg.header.stamp = stamp;
+        rgb_msg.header.stamp    = stamp;
         rgb_msg.header.frame_id = "camera";
-        rgb_msg.height = CAM_H;
-        rgb_msg.width  = CAM_W;
+        rgb_msg.height = cam_h_;
+        rgb_msg.width  = cam_w_;
         rgb_msg.encoding = "rgb8";
-        rgb_msg.step = CAM_W * 3;
-        rgb_msg.data.resize(CAM_W * CAM_H * 3);
-        memcpy(rgb_msg.data.data(), cam_buf_, rgb_msg.data.size());
+        rgb_msg.step = cam_w_ * 3;
+        rgb_msg.data.resize(cam_w_ * cam_h_ * 3);
+        std::memcpy(rgb_msg.data.data(), rgb_cv.data, rgb_msg.data.size());
 
         rgb_pub_->publish(rgb_msg);
 
@@ -240,14 +278,14 @@ private:
 
         /* ---------- CUDA + TRT ---------- */
         cudaMemcpyAsync(
-            d_rgb_, cam_buf_,
-            CAM_W * CAM_H * 3,
+            d_rgb_, rgb_cv.data,
+            cam_w_ * cam_h_ * 3,
             cudaMemcpyHostToDevice,
             stream_);
 
         cuda_preprocess(
             d_rgb_, d_input_,
-            CAM_W, CAM_H,
+            cam_w_, cam_h_,
             NET_W, NET_H);
 
         ctx_->enqueueV3(stream_);
@@ -291,4 +329,3 @@ int main(int argc, char** argv)
     rclcpp::shutdown();
     return 0;
 }
-

@@ -28,7 +28,9 @@ public:
 
         pub_ = create_publisher<sensor_msgs::msg::PointCloud2>(
             "/midas/points",
-            rclcpp::SensorDataQoS()
+            rclcpp::QoS(rclcpp::KeepLast(1))
+                .reliable()
+                .durability_volatile()
         );
     }
 

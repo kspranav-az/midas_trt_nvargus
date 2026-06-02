@@ -11,34 +11,40 @@ public:
     {
         RCLCPP_INFO(get_logger(), "Viz Bridge started (DDS-safe)");
 
-        /* ---------- HARD DROP QoS ---------- */
-        rclcpp::QoS qos =
+        /* ---------- Subscribers: Best Effort (matches sensor nodes) ---------- */
+        rclcpp::QoS sub_qos =
             rclcpp::QoS(rclcpp::KeepLast(1))
                 .best_effort()
                 .durability_volatile();
 
+        /* ---------- Publishers: Reliable (matches RViz defaults) ---------- */
+        rclcpp::QoS pub_qos =
+            rclcpp::QoS(rclcpp::KeepLast(1))
+                .reliable()
+                .durability_volatile();
+
         /* ---------- Subscribers ---------- */
         rgb_sub_ = create_subscription<sensor_msgs::msg::Image>(
-            "/camera/left/image_raw", qos,
+            "/camera/left/image_raw", sub_qos,
             std::bind(&VizBridgeNode::rgb_cb, this, _1));
 
         depth_sub_ = create_subscription<sensor_msgs::msg::Image>(
-            "/camera/left/depth_raw", qos,
+            "/camera/left/depth_raw", sub_qos,
             std::bind(&VizBridgeNode::depth_cb, this, _1));
 
         scan_sub_ = create_subscription<sensor_msgs::msg::LaserScan>(
-            "/virtual_scan", qos,
+            "/virtual_scan", sub_qos,
             std::bind(&VizBridgeNode::scan_cb, this, _1));
 
         /* ---------- Publishers ---------- */
         rgb_pub_ = create_publisher<sensor_msgs::msg::Image>(
-            "/viz/image", qos);
+            "/viz/image", pub_qos);
 
         depth_pub_ = create_publisher<sensor_msgs::msg::Image>(
-            "/viz/depth", qos);
+            "/viz/depth", pub_qos);
 
         scan_pub_ = create_publisher<sensor_msgs::msg::LaserScan>(
-            "/viz/scan", qos);
+            "/viz/scan", pub_qos);
 
         last_rgb_   = now();
         last_depth_ = now();

@@ -63,7 +63,10 @@ set_target_properties(midas_v4l2_node PROPERTIES
   CUDA_SEPARABLE_COMPILATION ON
 )
 
+find_package(OpenCV REQUIRED)
+
 target_link_libraries(midas_v4l2_node
+  ${OpenCV_LIBS}
   nvinfer
   cudart
 )
