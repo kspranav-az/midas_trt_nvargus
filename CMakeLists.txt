@@ -140,6 +140,18 @@ ament_target_dependencies(viz_bridge_node
   sensor_msgs
 )
 
+add_executable(debayer_debug_node
+  src/debayer_debug_node.cpp
+)
+
+target_link_libraries(debayer_debug_node
+  ${OpenCV_LIBS}
+)
+
+ament_target_dependencies(debayer_debug_node
+  rclcpp
+  sensor_msgs
+)
 
 install(TARGETS
   midas_nvargus_node
@@ -148,6 +160,7 @@ install(TARGETS
  virtual_lidar_test_node
 virtual_lidar_from_depth_node
 viz_bridge_node
+  debayer_debug_node
 DESTINATION lib/${PROJECT_NAME}
 )
 

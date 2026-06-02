@@ -250,25 +250,44 @@ private:
 
         rclcpp::Time stamp = now();
 
-        /* ---------- Debayer RG10 -> RGB ---------- */
+        /* ---------- Debayer RG10 -> BGR ---------- */
         cv::Mat bayer16(cam_h_, cam_w_, CV_16UC1, cam_buf_);
         cv::Mat bayer8;
-        // Hardware exposure doesn't affect raw V4L2; brighten via software scale
-        bayer16.convertTo(bayer8, CV_8UC1, 255.0 / 6000.0);
+        // SRGGB10: 10 bits in upper bits (15:6).  /64 extracts full 10-bit range.
+        bayer16.convertTo(bayer8, CV_8UC1, 1.0 / 64.0);
 
-        cv::Mat rgb_cv;
-        cv::cvtColor(bayer8, rgb_cv, cv::COLOR_BayerRG2RGB);
+        cv::Mat bgr_cv;
+        cv::cvtColor(bayer8, bgr_cv, cv::COLOR_BayerRG2BGR);
 
-        /* ---------- Publish RGB ---------- */
+        /* ---------- White balance (software) ---------- */
+        cv::Mat small;
+        cv::resize(bgr_cv, small, cv::Size(320, 240));
+        double sumB = 0, sumG = 0, sumR = 0;
+        for (int y = 0; y < small.rows; ++y) {
+            for (int x = 0; x < small.cols; ++x) {
+                cv::Vec3b v = small.at<cv::Vec3b>(y, x);
+                sumB += v[0]; sumG += v[1]; sumR += v[2];
+            }
+        }
+        int n = small.rows * small.cols;
+        double r_gain = (sumG / n) / (sumR / n);
+        double b_gain = (sumG / n) / (sumB / n);
+        std::vector<cv::Mat> ch;
+        cv::split(bgr_cv, ch);
+        ch[0] = ch[0] * b_gain;  // B
+        ch[2] = ch[2] * r_gain;  // R
+        cv::merge(ch, bgr_cv);
+
+        /* ---------- Publish BGR ---------- */
         sensor_msgs::msg::Image rgb_msg;
         rgb_msg.header.stamp    = stamp;
         rgb_msg.header.frame_id = "camera";
         rgb_msg.height = cam_h_;
         rgb_msg.width  = cam_w_;
-        rgb_msg.encoding = "rgb8";
+        rgb_msg.encoding = "bgr8";
         rgb_msg.step = cam_w_ * 3;
         rgb_msg.data.resize(cam_w_ * cam_h_ * 3);
-        std::memcpy(rgb_msg.data.data(), rgb_cv.data, rgb_msg.data.size());
+        std::memcpy(rgb_msg.data.data(), bgr_cv.data, rgb_msg.data.size());
 
         rgb_pub_->publish(rgb_msg);
 
@@ -276,7 +295,9 @@ private:
         cam_info_.header = rgb_msg.header;
         caminfo_pub_->publish(cam_info_);
 
-        /* ---------- CUDA + TRT ---------- */
+        /* ---------- CUDA + TRT (needs RGB) ---------- */
+        cv::Mat rgb_cv;
+        cv::cvtColor(bgr_cv, rgb_cv, cv::COLOR_BGR2RGB);
         cudaMemcpyAsync(
             d_rgb_, rgb_cv.data,
             cam_w_ * cam_h_ * 3,
